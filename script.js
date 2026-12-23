@@ -78,4 +78,44 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Gallery Lightbox
+    const galleryCards = document.querySelectorAll('.gallery-card');
+    if (galleryCards.length > 0) {
+        const modal = document.createElement('div');
+        modal.className = 'lightbox-modal';
+        modal.innerHTML = `
+            <div class="lightbox-content">
+                <button class="lightbox-close" aria-label="Close image preview">&times;</button>
+                <img src="" alt="Station Preview">
+                <p class="lightbox-caption"></p>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const modalImg = modal.querySelector('img');
+        const modalCaption = modal.querySelector('.lightbox-caption');
+        const closeBtn = modal.querySelector('.lightbox-close');
+
+        const closeModal = () => modal.classList.remove('open');
+
+        galleryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const img = card.querySelector('img');
+                if (!img) return;
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+                modalCaption.textContent = card.getAttribute('data-caption') || img.alt;
+                modal.classList.add('open');
+            });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+    }
 });
